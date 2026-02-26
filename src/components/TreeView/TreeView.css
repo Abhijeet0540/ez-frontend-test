@@ -1,0 +1,222 @@
+.tree-view {
+  font-family: 'Inter', sans-serif;
+  padding: 8px 0;
+  user-select: none;
+}
+
+/* ── Node row ── */
+.tree-node {
+  position: relative;
+}
+
+.tree-node-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.tree-node-row:hover {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.tree-node-row.dragging-over {
+  background: rgba(99, 102, 241, 0.2);
+  outline: 2px dashed #6366f1;
+}
+
+/* ── Toggle ── */
+.tree-toggle {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: #a5b4fc;
+  transition: transform 0.2s;
+}
+
+.tree-toggle.expanded {
+  transform: rotate(0deg);
+}
+
+.tree-toggle.collapsed {
+  transform: rotate(-90deg);
+}
+
+.tree-toggle-placeholder {
+  width: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Icon ── */
+.tree-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ── Name ── */
+.tree-name {
+  flex: 1;
+  font-size: 13.5px;
+  color: #e2e8f0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-name-input {
+  flex: 1;
+  font-size: 13.5px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid #6366f1;
+  border-radius: 4px;
+  color: #e2e8f0;
+  padding: 1px 6px;
+  outline: none;
+  font-family: inherit;
+}
+
+/* ── Actions (appear on hover) ── */
+.tree-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.tree-node-row:hover .tree-actions {
+  opacity: 1;
+}
+
+.tree-action-btn {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #94a3b8;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tree-action-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: #e2e8f0;
+}
+
+.tree-action-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+/* ── Children ── */
+.tree-children {
+  padding-left: 20px;
+  border-left: 1px solid rgba(99, 102, 241, 0.2);
+  margin-left: 14px;
+  overflow: hidden;
+  animation: expandIn 0.2s ease;
+}
+
+@keyframes expandIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Spinner ── */
+.tree-spinner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.spinner-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Add child input ── */
+.tree-add-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+}
+
+.tree-add-input {
+  flex: 1;
+  font-size: 13px;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.5);
+  border-radius: 5px;
+  color: #e2e8f0;
+  padding: 3px 8px;
+  outline: none;
+  font-family: inherit;
+}
+
+.tree-add-input::placeholder {
+  color: #475569;
+}
+
+.tree-add-confirm {
+  background: #6366f1;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tree-add-confirm:hover {
+  background: #818cf8;
+}
+
+/* ── Drag handle ── */
+.drag-handle {
+  cursor: grab;
+  color: #475569;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-handle span {
+  display: block;
+  width: 12px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 1px;
+}
